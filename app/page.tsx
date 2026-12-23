@@ -1,3 +1,4 @@
+import { RichText } from '@graphcms/rich-text-react-renderer';
 import { getHomePage } from '@/lib/actions';
 
 export default async function Home() {
@@ -14,8 +15,8 @@ export default async function Home() {
             {page?.subheading}
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          CTA
+        <div className="text-base font-medium">
+          {page?.richText && <RichText content={page.richText.raw} />}
         </div>
       </main>
     </div>

@@ -19,6 +19,9 @@ export const QUERIES = {
       page(where: {slug: "home"}) {
         heading
         subheading
+        richText {
+          raw
+        }
       }
     }
   `),
