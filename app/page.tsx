@@ -1,11 +1,17 @@
 import { RichText } from '@graphcms/rich-text-react-renderer';
-import { getHomePage } from '@/lib/actions';
+import { getTwistickHeader, getHomePage } from '@/lib/actions';
 
 export default async function Home() {
+  const header = await getTwistickHeader();
   const page = await getHomePage();
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+      <header className="flex justify-center fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-black/90 border-b">
+        <div className="w-full max-w-3xl backdrop-blur-sm text-center p-4 ">
+          {header?.title}
+        </div>
+      </header>
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between gap-60 py-32 px-16 bg-white dark:bg-black sm:items-start">
         <section className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
           <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">

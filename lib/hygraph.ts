@@ -7,9 +7,16 @@ const hygraphClient = Graffle.create().transport({ url });
 
 export const QUERIES = {
   twistickMetadata: hygraphClient.gql(`
-    query MyQuery {
+    query TwistickMetadata {
       metadata(where: {id: "cmy0daoqx9rwx07plrzr1rgpu"}) {
         description
+        title
+      }
+    }
+  `),
+  twistickHeader: hygraphClient.gql(`
+    query TwistickHeader {
+      header(where: {id: "cmy0hdezwajna07pljiy4m1pl"}) {
         title
       }
     }

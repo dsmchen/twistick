@@ -4,7 +4,8 @@ import { cacheLife } from 'next/cache';
 import { QUERIES } from './hygraph';
 
 type TwistickMetadata = { title: string | null; description: string | null };
-type HomePage = {
+type TwistickHeader = { title: string | null };
+type TwistickPage = {
   heading: string | null;
   subheading: string | null;
   richText: { raw: RichTextContent } | null;
@@ -16,11 +17,20 @@ export async function getTwistickMetadata(): Promise<TwistickMetadata | null> {
   return (res?.metadata as TwistickMetadata | null | undefined) ?? null;
 }
 
-export async function getHomePage(): Promise<HomePage | null> {
+export async function getTwistickHeader(): Promise<TwistickHeader | null> {
+  'use cache';
+  cacheLife('minutes');
+
+  const res = await QUERIES.twistickHeader.$send();
+
+  return (res?.header as TwistickHeader | null | undefined) ?? null;
+}
+
+export async function getHomePage(): Promise<TwistickPage | null> {
   'use cache';
   cacheLife('minutes');
 
   const res = await QUERIES.homePage.$send();
 
-  return (res?.page as HomePage | null | undefined) ?? null;
+  return (res?.page as TwistickPage | null | undefined) ?? null;
 }
