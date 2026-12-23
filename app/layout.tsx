@@ -1,16 +1,18 @@
 import type { Metadata } from 'next';
 import { Inclusive_Sans } from 'next/font/google';
 import './globals.css';
+import { getTwistickMetadata } from '@/lib/actions';
 
 const inclusiveSans = Inclusive_Sans({
   variable: '--font-inclusive-sans',
   subsets: ['latin'],
 });
 
+const metadataContent = await getTwistickMetadata();
+
 export const metadata: Metadata = {
-  title: 'Twistick',
-  description:
-    'Live sticker vending for your event. No screens, just pure nostalgia.',
+  title: metadataContent?.title,
+  description: metadataContent?.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
