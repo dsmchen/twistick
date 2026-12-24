@@ -8,12 +8,18 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <header className="flex justify-center fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-black/90 border-b">
-        <div className="w-full max-w-3xl backdrop-blur-sm text-center p-4 ">
-          {header?.title}
+      <header className="flex justify-center fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-black/90">
+        <div className="flex justify-between items-center w-full max-w-3xl backdrop-blur-sm p-4 ">
+          <span>{header?.title}</span>
+          <CallToAction
+            text={page?.callToActionText}
+            email={page?.callToActionEmail}
+            emailSubject={page?.callToActionEmailSubject}
+            size="sm"
+          />
         </div>
       </header>
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-6 sm:px-16 bg-white dark:bg-black sm:items-start">
         <section className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
           <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
             {page?.heading}
@@ -37,6 +43,13 @@ export default async function Home() {
                     <h2 className="text-2xl font-semibold tracking-tight text-black dark:text-zinc-50 mt-20 mb-4">
                       {children}
                     </h2>
+                  );
+                },
+                h3: ({ children }) => {
+                  return (
+                    <h3 className="text-xl font-semibold tracking-tight text-black dark:text-zinc-50 my-4">
+                      {children}
+                    </h3>
                   );
                 },
                 bold: ({ children }) => <strong>{children}</strong>,
