@@ -8,9 +8,11 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <header className="flex justify-center fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-black/90">
-        <div className="flex justify-between items-center w-full max-w-3xl backdrop-blur-sm p-4 ">
-          <span>{header?.title}</span>
+      <header className="flex justify-center fixed top-0 left-0 right-0 z-50 bg-white dark:bg-black">
+        <div className="flex justify-between items-center w-full max-w-3xl p-4 ">
+          <span className="font-display text-lg font-semibold text-black dark:text-zinc-50">
+            {header?.title}
+          </span>
           <CallToAction
             text={page?.callToActionText}
             email={page?.callToActionEmail}
@@ -21,7 +23,7 @@ export default async function Home() {
       </header>
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-6 sm:px-16 bg-white dark:bg-black sm:items-start">
         <section className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="font-display max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+          <h1 className="font-display max-w-xs text-3xl font-semibold text-black dark:text-zinc-50">
             {page?.heading}
           </h1>
           <h2 className="max-w-xs text-lg leading-8 text-zinc-600 dark:text-zinc-400">
@@ -40,7 +42,7 @@ export default async function Home() {
               renderers={{
                 h2: ({ children }) => {
                   return (
-                    <h2 className="border-b border-accent text-2xl font-semibold tracking-tight text-black dark:text-zinc-50 mt-20 mb-4">
+                    <h2 className="border-b border-accent text-2xl font-semibold tracking-tight text-black dark:text-zinc-50 mt-14 sm:mt-20 mb-4">
                       {children}
                     </h2>
                   );
