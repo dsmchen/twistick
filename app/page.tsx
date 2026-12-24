@@ -13,7 +13,7 @@ export default async function Home() {
           {header?.title}
         </div>
       </header>
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between gap-60 py-32 px-16 bg-white dark:bg-black sm:items-start">
+      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
         <section className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
           <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
             {page?.heading}
@@ -41,8 +41,13 @@ export default async function Home() {
                 },
                 bold: ({ children }) => <strong>{children}</strong>,
                 p: ({ children }) => <p className="my-4">{children}</p>,
-                ul: ({ children }) => <ul className="pl-4">{children}</ul>,
-                li: ({ children }) => <li className="list-disc">{children}</li>,
+                ul: ({ children }) => (
+                  <ul className="list-disc pl-5 my-4">{children}</ul>
+                ),
+                ol: ({ children }) => (
+                  <ol className="list-decimal pl-5 my-4">{children}</ol>
+                ),
+                li: ({ children }) => <li className="pl-1">{children}</li>,
                 a: ({ href, children }) => {
                   return (
                     <a href={href} className="underline hover:no-underline">
@@ -53,7 +58,7 @@ export default async function Home() {
               }}
             />
           )}
-          <section className="flex justify-center mt-20">
+          <section className="flex justify-center mt-20 sm:justify-start">
             <CallToAction
               text={page?.callToActionText}
               email={page?.callToActionEmail}
