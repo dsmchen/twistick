@@ -21,7 +21,7 @@ export default async function Home() {
       </header>
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-6 sm:px-16 bg-white dark:bg-black sm:items-start">
         <section className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+          <h1 className="font-display max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
             {page?.heading}
           </h1>
           <h2 className="max-w-xs text-lg leading-8 text-zinc-600 dark:text-zinc-400">
@@ -40,7 +40,7 @@ export default async function Home() {
               renderers={{
                 h2: ({ children }) => {
                   return (
-                    <h2 className="text-2xl font-semibold tracking-tight text-black dark:text-zinc-50 mt-20 mb-4">
+                    <h2 className="border-b border-accent text-2xl font-semibold tracking-tight text-black dark:text-zinc-50 mt-20 mb-4">
                       {children}
                     </h2>
                   );

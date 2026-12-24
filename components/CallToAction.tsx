@@ -20,7 +20,7 @@ export default function CallToAction({
 
   return (
     <a
-      className={`${sizeClassName} flex items-center justify-center rounded-full bg-foreground text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]`}
+      className={`${sizeClassName} flex items-center justify-center rounded-full bg-accent font-semibold text-foreground transition-colors hover:bg-muted hover:text-background dark:text-background dark:hover:text-foreground`}
       href={`mailto:${email}${query}`}
     >
       {text}
