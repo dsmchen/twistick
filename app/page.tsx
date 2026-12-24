@@ -38,21 +38,16 @@ export default async function Home() {
                     </h2>
                   );
                 },
-                h3: ({ children }) => {
+                bold: ({ children }) => <strong>{children}</strong>,
+                p: ({ children }) => <p className="my-4">{children}</p>,
+                ul: ({ children }) => <ul className="pl-4">{children}</ul>,
+                li: ({ children }) => <li className="list-disc">{children}</li>,
+                a: ({ href, children }) => {
                   return (
-                    <h3 className="text-xl font-semibold tracking-tight text-black dark:text-zinc-50 mb-4">
+                    <a href={href} className="underline hover:no-underline">
                       {children}
-                    </h3>
+                    </a>
                   );
-                },
-                p: ({ children }) => {
-                  return <p className="my-4">{children}</p>;
-                },
-                ul: ({ children }) => {
-                  return <ul className="pl-4">{children}</ul>;
-                },
-                li: ({ children }) => {
-                  return <li className="list-disc">{children}</li>;
                 },
               }}
             />
