@@ -10,6 +10,7 @@ type TwistickPage = {
   subheading: string | null;
   callToActionText: string | null;
   callToActionEmail: string | null;
+  callToActionEmailSubject: string | null;
   richText: { raw: RichTextContent } | null;
 };
 

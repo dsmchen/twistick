@@ -23,7 +23,8 @@ export default async function Home() {
           </h2>
           <CallToAction
             text={page?.callToActionText}
-            email={`mailto:${page?.callToActionEmail}`}
+            email={page?.callToActionEmail}
+            emailSubject={page?.callToActionEmailSubject}
           />
         </section>
         <section className="text-base font-medium">
@@ -55,7 +56,8 @@ export default async function Home() {
           <section className="flex justify-center mt-20">
             <CallToAction
               text={page?.callToActionText}
-              email={`mailto:${page?.callToActionEmail}`}
+              email={page?.callToActionEmail}
+              emailSubject={page?.callToActionEmailSubject}
             />
           </section>
         </section>
