@@ -8,6 +8,8 @@ type TwistickHeader = { title: string | null };
 type TwistickPage = {
   heading: string | null;
   subheading: string | null;
+  callToActionText: string | null;
+  callToActionEmail: string | null;
   richText: { raw: RichTextContent } | null;
 };
 

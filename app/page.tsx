@@ -1,5 +1,6 @@
 import { RichText } from '@graphcms/rich-text-react-renderer';
 import { getTwistickHeader, getHomePage } from '@/lib/actions';
+import CallToAction from '@/components/CallToAction';
 
 export default async function Home() {
   const header = await getTwistickHeader();
@@ -20,6 +21,10 @@ export default async function Home() {
           <h2 className="max-w-xs text-lg leading-8 text-zinc-600 dark:text-zinc-400">
             {page?.subheading}
           </h2>
+          <CallToAction
+            text={page?.callToActionText}
+            email={`mailto:${page?.callToActionEmail}`}
+          />
         </section>
         <section className="text-base font-medium">
           {page?.richText && (
@@ -52,6 +57,12 @@ export default async function Home() {
               }}
             />
           )}
+          <section className="flex justify-center mt-20">
+            <CallToAction
+              text={page?.callToActionText}
+              email={`mailto:${page?.callToActionEmail}`}
+            />
+          </section>
         </section>
       </main>
     </div>

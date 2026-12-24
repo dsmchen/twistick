@@ -29,6 +29,8 @@ export const QUERIES = {
         richText {
           raw
         }
+        callToActionText
+        callToActionEmail
       }
     }
   `),
