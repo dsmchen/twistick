@@ -9,7 +9,7 @@ export default async function Home() {
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <header className="flex justify-center fixed top-0 left-0 right-0 z-50 bg-white dark:bg-black">
-        <div className="flex justify-between items-center w-full max-w-3xl p-4 ">
+        <div className="flex justify-between items-center w-full max-w-3xl p-4 sm:px-16">
           <span className="font-display text-lg font-semibold text-black dark:text-zinc-50">
             {header?.title}
           </span>
@@ -42,7 +42,7 @@ export default async function Home() {
               renderers={{
                 h2: ({ children }) => {
                   return (
-                    <h2 className="border-b border-accent text-2xl font-semibold tracking-tight text-black dark:text-zinc-50 mt-14 sm:mt-20 mb-4">
+                    <h2 className="after:mt-2 after:block after:h-0.5 after:w-12 after:bg-accent after:content-[''] text-2xl font-semibold tracking-tight text-black dark:text-zinc-50 mt-14 sm:mt-20 mb-4">
                       {children}
                     </h2>
                   );

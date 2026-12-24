@@ -13,7 +13,7 @@ export default function CallToAction({
 }: Props) {
   if (!text || !email) return null;
 
-  const sizeClassName = size === 'sm' ? 'h-6 px-2.5' : 'h-12 px-5';
+  const sizeClassName = size === 'sm' ? 'h-10 px-4 text-sm' : 'h-12 px-5';
   const query = emailSubject
     ? `?subject=${encodeURIComponent(emailSubject)}`
     : '';
